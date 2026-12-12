@@ -61,6 +61,35 @@ firmware has completed updating.
 ./oh-brother.py <ip address of printer>
 ```
 
+## Run with Docker
+
+Build the image once:
+
+```sh
+docker compose build
+```
+
+To inspect a printer and run the interactive firmware update workflow:
+
+```sh
+docker compose run --rm oh-brother <printer IP>
+```
+
+The container keeps stdin and a terminal open for the script's prompts. Firmware
+files are saved in the local `downloads/` directory. To download firmware
+without connecting to a printer, provide the model, SPEC, category, and version:
+
+```sh
+docker compose run --rm oh-brother --download-only \
+  --model "Brother HL-L2375DW series" --spec <SPEC> \
+  --category MAIN --version 1.77
+```
+
+The container needs network access to the printer for SNMP discovery and
+firmware upload. See [How to use it](#how-to-use-it) and
+[If it doesn't work for you](#if-it-doesnt-work-for-you) for printer setup
+requirements.
+
 # If it doesn't work for you
 YMMV.
 
